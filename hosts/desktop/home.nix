@@ -61,12 +61,14 @@ in {
 
     # Productivity
     protonmail-desktop
+    proton-vpn
     winboat
 
     # Gaming
     wine
     winetricks
     protontricks
+    rpcs3
 
     # Media
     pocket-casts
