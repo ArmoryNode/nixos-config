@@ -38,8 +38,6 @@ in {
 
     # Development
     ungoogled-chromium
-    csharprepl
-    fsautocomplete
     git-credential-manager
     github-copilot-cli
 
