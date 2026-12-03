@@ -7,7 +7,7 @@
     powerManagement.finegrained = false;
     open = true;
     nvidiaSettings = true;
-    package = config.boot.kernelPackages.nvidiaPackages.beta;
+    branch = "bleeding_edge";
   };
 
   # Enable OpenGL
