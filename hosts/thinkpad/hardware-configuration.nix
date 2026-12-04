@@ -14,28 +14,33 @@
   boot.extraModulePackages = [ ];
 
   fileSystems."/" =
-    { device = "/dev/disk/by-uuid/cb83f9b0-8169-4241-bc78-78ead3049336";
-      fsType = "ext4";
+    { device = "/dev/mapper/luks-8c1fe43a-7140-49b1-8d4e-b73f42969db1";
+      fsType = "btrfs";
+    };
+
+  boot.initrd.luks.devices."luks-8c1fe43a-7140-49b1-8d4e-b73f42969db1".device = "/dev/disk/by-uuid/8c1fe43a-7140-49b1-8d4e-b73f42969db1";
+
+  fileSystems."/nix" =
+    { device = "/dev/mapper/luks-8c1fe43a-7140-49b1-8d4e-b73f42969db1";
+      fsType = "btrfs";
+      options = [ "subvol=nix" ];
+    };
+
+  fileSystems."/home" =
+    { device = "/dev/mapper/luks-8c1fe43a-7140-49b1-8d4e-b73f42969db1";
+      fsType = "btrfs";
+      options = [ "subvol=home" ];
     };
 
   fileSystems."/boot" =
-    { device = "/dev/disk/by-uuid/7EFD-9B38";
+    { device = "/dev/disk/by-uuid/16CB-D733";
       fsType = "vfat";
       options = [ "fmask=0077" "dmask=0077" ];
     };
 
   swapDevices =
-    [ { device = "/dev/disk/by-uuid/05e05e4e-77dc-4994-854e-a3ee6a53c7e5"; }
+    [ { device = "/dev/mapper/luks-f0b09980-3864-4927-aef1-7ce7200ef1fe"; }
     ];
-
-  # Enables DHCP on each ethernet and wireless interface. In case of scripted networking
-  # (the default) this is the recommended approach. When using systemd-networkd it's
-  # still possible to use this option, but it's recommended to use it in conjunction
-  # with explicit per-interface declarations with `networking.interfaces.<interface>.useDHCP`.
-  networking.useDHCP = lib.mkDefault true;
-  # networking.interfaces.vmnet1.useDHCP = lib.mkDefault true;
-  # networking.interfaces.vmnet8.useDHCP = lib.mkDefault true;
-  # networking.interfaces.wlp1s0.useDHCP = lib.mkDefault true;
 
   nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
   hardware.cpu.amd.updateMicrocode = lib.mkDefault config.hardware.enableRedistributableFirmware;
