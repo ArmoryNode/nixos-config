@@ -2,7 +2,8 @@
   description = "NixOS Configuration";
 
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+    # Use the nixos.org tarballs for nixpkgs (see: https://discourse.nixos.org/t/psa-use-nixos-org-tarballs-for-your-flake-inputs/79950)
+    nixpkgs.url = "https://channels.nixos.org/nixos-unstable/nixexprs.tar.zst";
 
     conflux-icon-theme = {
       url = "github:MoshiurRahmanAdib/Conflux-Icon-Theme";
