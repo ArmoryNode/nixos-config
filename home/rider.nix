@@ -2,6 +2,11 @@
   plugins = inputs.nix-jetbrains-plugins.lib.pluginsForIde pkgs pkgs.jetbrains.rider [
     "com.github.copilot"
     "com.anthropic.code.plugin"
+    "com.nasller.CodeGlancePro"
+    "com.intellij.resharper.HeapAllocationsViewer"
+    "IdeaVIM"
+    "com.intellij.ml.llm"
+    "me.rafaelldi.aspire"
   ];
   copilot = plugins."com.github.copilot".overrideAttrs (old: {
     postInstall = (old.postInstall or "") + ''
