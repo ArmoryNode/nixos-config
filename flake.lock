@@ -59,11 +59,11 @@
     "conflux-icon-theme": {
       "flake": false,
       "locked": {
-        "lastModified": 1796265265,
-        "narHash": "sha256-MqktjPfvJAD/ryyTUR/3iulwmf/jwE5He3dDxl0IFiQ=",
+        "lastModified": 1796732493,
+        "narHash": "sha256-crrQe00FByZdZTTD6Q/5Mipkd8TXk8kbxFvbBn2/HtU=",
         "owner": "MoshiurRahmanAdib",
         "repo": "Conflux-Icon-Theme",
-        "rev": "c1acd9963761d0a13f10eeccb4a4a4f5483aa86d",
+        "rev": "9c1da6ca004ee53e7c0cc6c367c3c29f09092e5b",
         "type": "github"
       },
       "original": {
@@ -182,11 +182,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796619730,
-        "narHash": "sha256-oTnQZxyHhr3Gi29Qv6jkeM8pAI1H3qezzf3M7te2+pQ=",
+        "lastModified": 1796710576,
+        "narHash": "sha256-CtXp+8J+20o1ujJIWB8DDrRlKYeEKhdS8BHajrOI93E=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "b477e688fdb29844e805cc87dd2417875fbdb853",
+        "rev": "8eb1f6c4d3ab977a0d154dd4f057cdebefaacc1e",
         "type": "github"
       },
       "original": {
