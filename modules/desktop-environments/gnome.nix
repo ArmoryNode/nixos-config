@@ -83,6 +83,15 @@
             toggle-menu = [ "<Super>v" ];
           };
 
+          "org/freedesktop/ibus/panel/emoji" = {
+            hotkey = [ "<Super>semicolon" ];
+          };
+
+          "org/gnome/shell/extensions/emoji-copy" = {
+            active-keybind = true;
+            emoji-keybind = [ "<Super>period" ];
+          };
+
           "org/gnome/shell/extensions/tilingshell" = {
             layouts-json = builtins.readFile ./extension-config/tiling-shell/layouts.json;
           };
