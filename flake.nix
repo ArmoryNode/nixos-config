@@ -16,6 +16,7 @@
 
     nixos-wsl = {
       url = "github:nix-community/nixos-wsl";
+      inputs.nixpkgs.follows = "nixpkgs";
     };
 
     home-manager = {
@@ -40,10 +41,12 @@
     
     nix-jetbrains-plugins = {
       url = "github:nix-community/nix-jetbrains-plugins";
+      inputs.nixpkgs.follows = "nixpkgs";
     };
 
     negpy = {
       url = "github:marcinz606/NegPy";
+      inputs.nixpkgs.follows = "nixpkgs";
     };
 
     winpodx = {
@@ -53,6 +56,7 @@
 
     claude-code = {
       url = "github:sadjow/claude-code-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
     };
   };
 
