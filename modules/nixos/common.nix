@@ -24,6 +24,12 @@
   # Allow unfree packages
   nixpkgs.config.allowUnfree = true;
 
+  # Enable nh
+  programs.nh = {
+    enable = true;
+    clean.enable = true;
+  };
+
   # Put common configuration options here
 
   # This value determines the NixOS release from which the default
