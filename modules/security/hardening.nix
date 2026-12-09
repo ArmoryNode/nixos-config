@@ -1,4 +1,29 @@
-{ lib, ... }: {
+{ lib, pkgs, ... }: let
+  disabledModules = [
+    # Obscure network protocols
+    "ax25" "netrom" "rose"
+
+    # Obsolete or rarely used network protocols
+    "dccp" "sctp" "rds" "tipc" "n-hdlc" "x25" "decnet" "econet" "af_802154" "ipx" "appletalk" "atm" "can"
+    "firewire-core" "firewire-ohci" "firewire-sbp2"
+    "vivid"
+
+    # Old or rare or insufficiently audited filesystems
+    "adfs" "affs"
+    "bfs" "befs"
+    "cramfs"
+    "efs" "erofs" "exofs"
+    "freevxfs" "f2fs"
+    "hfs" "hpfs"
+    "jfs"
+    "minix"
+    "nilfs2"
+    "omfs"
+    "qnx4" "qnx6"
+    "sysv"
+    "ufs"
+  ];
+in {
   # Only let wheel users talk to the Nix daemon
   nix.settings.allowed-users = [ "@wheel" ];
 
@@ -68,29 +93,9 @@
     "vsyscall=none"
   ];
 
-  # Blacklist potentially unsafe or unnecessary kernel modules
-  boot.blacklistedKernelModules = [
-    # Obscure network protocols
-    "ax25" "netrom" "rose"
-
-    # Obsolete or rarely used network protocols
-    "dccp" "sctp" "rds" "tipc" "n-hdlc" "x25" "decnet" "econet" "af_802154" "ipx" "appletalk" "atm" "can"
-    "firewire-core" "firewire-ohci" "firewire-sbp2"
-    "vivid"
-
-    # Old or rare or insufficiently audited filesystems
-    "adfs" "affs"
-    "bfs" "befs"
-    "cramfs"
-    "efs" "erofs" "exofs"
-    "freevxfs" "f2fs"
-    "hfs" "hpfs"
-    "jfs"
-    "minix"
-    "nilfs2"
-    "omfs"
-    "qnx4" "qnx6"
-    "sysv"
-    "ufs"
-  ];
+  # Block potentially unsafe or unnecessary kernel modules.
+  boot.blacklistedKernelModules = disabledModules;
+  boot.extraModprobeConfig = lib.concatMapStringsSep "\n"
+    (m: "install ${m} ${pkgs.coreutils}/bin/false")
+    disabledModules;
 }
