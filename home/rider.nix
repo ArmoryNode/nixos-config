@@ -17,9 +17,9 @@
   });
 in {
   home.packages = [
-    (pkgs.jetbrains.plugins.addPlugins pkgs.jetbrains.rider [
-      copilot
-      plugins."com.anthropic.code.plugin"
-    ])
+    (pkgs.jetbrains.plugins.addPlugins pkgs.jetbrains.rider
+      (builtins.attrValues (plugins // {
+        "com.github.copilot" = copilot;
+      })))
   ];
 }
