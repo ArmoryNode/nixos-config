@@ -22,7 +22,6 @@
       runAsRoot = false;
       swtpm.enable = true;
       verbatimConfig = ''
-        namespaces = []
         cgroup_device_acl = [
           "/dev/null", "/dev/full", "/dev/zero",
           "/dev/random", "/dev/urandom",
