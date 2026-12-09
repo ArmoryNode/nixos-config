@@ -44,6 +44,8 @@ in
   # Networking
   networking.hostName = "ArmoryNix";
   networking.networkmanager.enable = true;
+  networking.modemmanager.enable = false;
+  services.acpid.enable = false;
 
   # Prevent time issue when dual-booting with Windows
   time.hardwareClockInLocalTime = true;
