@@ -1,5 +1,5 @@
 { pkgs, inputs, ... }: let
-  plugins = inputs.nix-jetbrains-plugins.lib.pluginsForIde pkgs pkgs.jetbrains.rider [
+  plugins = inputs.nix-jetbrains-plugins.lib.pluginsForIde pkgs pkgs.rider [
     "com.github.copilot"
     "com.anthropic.code.plugin"
     "com.nasller.CodeGlancePro"
@@ -17,7 +17,7 @@
   });
 in {
   home.packages = [
-    (pkgs.jetbrains.plugins.addPlugins pkgs.jetbrains.rider
+    (pkgs.jetbrains.plugins.addPlugins pkgs.rider
       (builtins.attrValues (plugins // {
         "com.github.copilot" = copilot;
       })))
