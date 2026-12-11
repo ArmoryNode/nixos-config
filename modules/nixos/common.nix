@@ -30,6 +30,14 @@
     clean.enable = true;
   };
 
+  # Rider 2026.2.x is flagged for CVE-2026-111497 / CVE-2026-114938 (bundled .NET runtime).
+  # Remove once nixpkgs ships 2026.3 (https://github.com/NixOS/nixpkgs/pull/593357).
+  # Pinned to the exact version so a new Rider release isn't silently permitted.
+  nixpkgs.config.permittedInsecurePackages = [
+    "rider-2026.2.4"
+    "rider-with-plugins-2026.2.4"
+  ];
+
   # Put common configuration options here
 
   # This value determines the NixOS release from which the default
