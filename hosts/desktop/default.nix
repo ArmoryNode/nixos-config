@@ -13,6 +13,7 @@
   xpadneo = ../../modules/gaming/xpadneo.nix;
   hardening = ../../modules/security/hardening.nix;
   _1password = ../../modules/security/1password.nix;
+  unifi = ../../modules/networking/unifi.nix;
 in
 {
   imports = lib.optional (builtins.pathExists hardwareConfig) hardwareConfig ++ [
@@ -29,6 +30,7 @@ in
     xpadneo
     hardening
     _1password
+    unifi
   ];
 
   # CUDA binary cache
