@@ -6,6 +6,7 @@
     fsautocomplete
     powershell
     dotnet-outdated
+    dotnet-ef
     (with dotnetCorePackages; combinePackages [
       sdk_8_0-bin
       sdk_9_0-bin
