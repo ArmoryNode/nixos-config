@@ -22,7 +22,6 @@ in {
     profiles.default.enableExtensionUpdateCheck = false;
     profiles.default.enableUpdateCheck = false;
     profiles.default.extensions = (with pkgs.vscode-extensions; [
-      github.copilot-chat
       ionide.ionide-fsharp
       ms-dotnettools.csharp
       ms-dotnettools.csdevkit
