@@ -18,19 +18,12 @@
   # Enable the VSCode server
   services.vscode-server.enable = true;
 
-  # Allow VSCode server to run
-  programs.nix-ld = {
-    enable = true;
-    package = pkgs.nix-ld;
-  };
-
   # Define a user account. Don't forget to set a password with ‘passwd’.
   users.users.wsl = {
     isNormalUser = true;
     description = "WSL";
     shell = pkgs.nushell; # Make sure to import the NuShell module in ./home.nix
     packages = with pkgs; [
-      csharprepl
       git-credential-manager
       dart-sass
       git

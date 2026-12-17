@@ -38,6 +38,16 @@
     "rider-with-plugins-2026.2.4"
   ];
 
+  # Run unpatched binaries (VS Code Server, .NET global tools, etc.)
+  # .NET needs ICU for globalization and krb5 for System.Net.Security.
+  programs.nix-ld = {
+    enable = true;
+    libraries = with pkgs; [
+      icu
+      krb5
+    ];
+  };
+
   # Put common configuration options here
 
   # This value determines the NixOS release from which the default

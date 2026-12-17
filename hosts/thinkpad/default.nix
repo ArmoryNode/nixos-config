@@ -66,15 +66,6 @@ in
     enable = true;
   };
 
-  # Configure dynamic linking
-  programs.nix-ld = {
-    enable = true;
-    libraries = with pkgs; [
-      icu
-      krb5
-    ];
-  };
-
   # Enable power management
   powerManagement.enable = true;
 
